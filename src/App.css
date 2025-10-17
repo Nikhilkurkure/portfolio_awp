@@ -1,0 +1,154 @@
+/* Reset */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+
+/* Dark Reddit background */
+body {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #0b1416; /* deep gray-black like Reddit dark mode */
+  color: #ddd;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* App container */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Topbar */
+.topbar {
+  background: #1a1a1b;
+  border-bottom: 1px solid #272729;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.topbar-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.title-block { display: flex; flex-direction: column; }
+.name { margin: 0; font-size: 1.4rem; color: #f8f8f8; }
+.subtle { margin: 2px 0 0; color: #888; font-size: 0.9rem; }
+
+/* Links */
+.links a {
+  margin-left: 16px;
+  text-decoration: none;
+  color: #4fbcff; /* blue accent */
+  font-weight: 600;
+}
+.links a:hover { text-decoration: underline; }
+
+/* Main container */
+.container {
+  max-width: 900px;
+  width: 100%;
+  margin: 28px auto;
+  padding: 0 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Card style (dark Reddit post look) */
+.card {
+  background: #1a1a1b;
+  border: 1px solid #2c2c2e;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  padding: 16px;
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 200ms;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+  border-color: #4fbcff;
+}
+
+.card-title {
+  margin: 0 0 8px 0;
+  font-size: 1.05rem;
+  color: #fff;
+  border-bottom: 1px solid #2c2c2e;
+  padding-bottom: 8px;
+}
+
+/* Card content */
+.card-body { padding-top: 6px; }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.small-title { margin: 0 0 6px 0; font-size: 0.95rem; color: #ccc; }
+
+/* Posts */
+.post { padding: 12px 0; border-bottom: 1px solid #2c2c2e; }
+.post:last-child { border-bottom: none; }
+.post-header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.post-title { font-weight: 700; color: #fff; }
+.post-date { font-size: 0.85rem; color: #999; }
+.post-body { margin: 8px 0 0; color: #ccc; line-height: 1.5; }
+
+/* Contact section */
+.contact-block { display:flex; align-items:center; gap: 10px; flex-wrap:wrap; }
+.input-email {
+  padding: 10px 12px;
+  border: 1px solid #3a3a3b;
+  border-radius: 6px;
+  width: 260px;
+  outline: none;
+  background: #272729;
+  color: #eee;
+}
+.input-email:focus { box-shadow: 0 0 0 3px rgba(79,188,255,0.25); border-color: #4fbcff; }
+
+.btn {
+  background: #4fbcff;
+  color: #0b1416;
+  border: none;
+  padding: 9px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn:hover { background: #35a0e8; }
+
+/* Footer */
+.footer {
+  margin-top: auto;
+  padding: 18px 20px;
+  border-top: 1px solid #272729;
+  background: transparent;
+}
+.footer-controls { display:flex; gap:8px; justify-content:center; margin-bottom:8px; }
+.page-btn {
+  background: #1a1a1b;
+  border: 1px solid #3a3a3b;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #ddd;
+}
+.page-btn.active {
+  background: #4fbcff;
+  color: #0b1416;
+  border-color: #4fbcff;
+}
+.footer-note { text-align:center; color:#777; font-size:0.9rem; margin-top:6px; }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .skills-grid { grid-template-columns: 1fr; }
+  .input-email { width: 100%; }
+}
